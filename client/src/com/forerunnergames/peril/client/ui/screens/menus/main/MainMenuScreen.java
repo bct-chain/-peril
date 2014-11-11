@@ -13,13 +13,20 @@ import com.badlogic.gdx.scenes.scene2d.ui.Stack;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 
 import com.forerunnergames.peril.client.ui.Assets;
+import com.forerunnergames.peril.client.ui.screens.ScreenChanger;
+import com.forerunnergames.tools.common.Arguments;
 
 public final class MainMenuScreen extends InputAdapter implements Screen
 {
+  private final ScreenChanger screenChanger;
   private final Stage stage;
 
-  public MainMenuScreen()
+  public MainMenuScreen (final ScreenChanger screenChanger)
   {
+    Arguments.checkIsNotNull (screenChanger, "screenChanger");
+
+    this.screenChanger = screenChanger;
+
     // Layer 0 - menu background image
     final Stack rootStack = new Stack();
     rootStack.setFillParent (true);
@@ -74,13 +81,23 @@ public final class MainMenuScreen extends InputAdapter implements Screen
   @Override
   public boolean keyDown (int keycode)
   {
-    if (keycode == Input.Keys.ESCAPE)
+    switch (keycode)
     {
-      Gdx.app.exit();
-      return true;
+      case Input.Keys.ESCAPE:
+      {
+        screenChanger.previous();
+        return true;
+      }
+      case Input.Keys.ENTER:
+      {
+        screenChanger.next();
+        return true;
+      }
+      default:
+      {
+        return false;
+      }
     }
-
-    return false;
   }
 
   @Override
