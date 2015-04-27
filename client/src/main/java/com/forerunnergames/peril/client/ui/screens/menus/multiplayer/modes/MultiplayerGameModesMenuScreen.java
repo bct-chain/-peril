@@ -120,7 +120,7 @@ public final class MultiplayerGameModesMenuScreen extends InputAdapter implement
       @Override
       public void changed (final ChangeEvent event, final Actor actor)
       {
-        screenChanger.toScreen (ScreenId.PLAY_CLASSIC);
+        screenChanger.toScreen (ScreenId.MULTIPLAYER_CLASSIC_GAME_MODE_MENU);
       }
     });
 
@@ -142,7 +142,7 @@ public final class MultiplayerGameModesMenuScreen extends InputAdapter implement
       @Override
       public void changed (final ChangeEvent event, final Actor actor)
       {
-        screenChanger.toScreen (ScreenId.PLAY_PERIL);
+        screenChanger.toScreen (ScreenId.MULTIPLAYER_PERIL_GAME_MODE_MENU);
       }
     });
 
