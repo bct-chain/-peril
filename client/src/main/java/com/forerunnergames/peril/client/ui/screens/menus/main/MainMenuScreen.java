@@ -31,9 +31,8 @@ import com.badlogic.gdx.utils.viewport.Viewport;
 import com.forerunnergames.peril.client.settings.GraphicsSettings;
 import com.forerunnergames.peril.client.settings.InputSettings;
 import com.forerunnergames.peril.client.ui.Assets;
-import com.forerunnergames.peril.client.ui.screens.ScreenController;
+import com.forerunnergames.peril.client.ui.screens.ScreenChanger;
 import com.forerunnergames.peril.client.ui.screens.ScreenId;
-import com.forerunnergames.peril.client.ui.screens.ScreenMusic;
 import com.forerunnergames.peril.client.ui.screens.ScreenSize;
 import com.forerunnergames.peril.client.ui.widgets.Popup;
 import com.forerunnergames.peril.client.ui.widgets.PopupStyle;
@@ -42,22 +41,17 @@ import com.forerunnergames.tools.common.Arguments;
 
 public final class MainMenuScreen extends InputAdapter implements Screen
 {
-  private final ScreenMusic music;
   private final Stage stage;
   private final Popup quitPopup;
   private final InputProcessor inputProcessor;
 
-  public MainMenuScreen (final ScreenController screenController,
+  public MainMenuScreen (final ScreenChanger screenChanger,
                          final ScreenSize screenSize,
-                         final ScreenMusic music,
                          final Skin skin)
   {
-    Arguments.checkIsNotNull (screenController, "screenController");
+    Arguments.checkIsNotNull (screenChanger, "screenChanger");
     Arguments.checkIsNotNull (screenSize, "screenSize");
-    Arguments.checkIsNotNull (music, "music");
     Arguments.checkIsNotNull (skin, "skin");
-
-    this.music = music;
 
     // Layer 0 - background image
     final Stack rootStack = new Stack ();
@@ -93,7 +87,8 @@ public final class MainMenuScreen extends InputAdapter implements Screen
     tableL3.add ().width (301).height (400);
     tableL3.row ();
     tableL3.add ();
-    tableL3.add (new Image (new NinePatchDrawable (Assets.menuAtlas.createPatch ("menuTitleBackground")))).size (358, 60).fill ();
+    tableL3.add (new Image (new NinePatchDrawable (Assets.menuAtlas.createPatch ("menuTitleBackground"))))
+            .size (358, 60).fill ();
     rootStack.add (tableL3);
 
     // Layer 4 - text & buttons
@@ -101,7 +96,8 @@ public final class MainMenuScreen extends InputAdapter implements Screen
     tableL4.add ().width (301).height (400);
     tableL4.row ();
     tableL4.add ().height (60);
-    tableL4.add (new Label ("Main Menu", new Label.LabelStyle (Assets.skyHookMono31, Color.WHITE))).padLeft (30).height (37).top ().left ();
+    tableL4.add (new Label ("MAIN MENU", new Label.LabelStyle (Assets.skyHookMono31, Color.WHITE))).padLeft (30)
+            .height (37).top ().left ();
     tableL4.row ();
     tableL4.add ().height (42);
     tableL4.row ();
@@ -111,9 +107,9 @@ public final class MainMenuScreen extends InputAdapter implements Screen
     buttonStyle.over = new SpriteDrawable (Assets.menuAtlas.createSprite ("menuChoiceOver"));
     buttonStyle.font = Assets.droidSansMono18;
 
-    final ImageTextButton singlePlayerButton = new ImageTextButton ("Single Player", buttonStyle);
+    final ImageTextButton singlePlayerButton = new ImageTextButton ("SINGLE PLAYER", buttonStyle);
     final Stack singlePlayerButtonStack = new Stack ();
-    singlePlayerButtonStack.add (new Container<> (singlePlayerButton.getLabel ()).left ().padLeft (60));
+    singlePlayerButtonStack.add (new Container <> (singlePlayerButton.getLabel ()).left ().padLeft (60));
     singlePlayerButtonStack.add (singlePlayerButton.getImage ());
     singlePlayerButton.clearChildren ();
     singlePlayerButton.add (singlePlayerButtonStack).fill ().expand ();
@@ -124,9 +120,9 @@ public final class MainMenuScreen extends InputAdapter implements Screen
     tableL4.row ();
     tableL4.add ();
 
-    final ImageTextButton multiplayerPlayerButton = new ImageTextButton ("Multiplayer", buttonStyle);
+    final ImageTextButton multiplayerPlayerButton = new ImageTextButton ("MULTIPLAYER", buttonStyle);
     final Stack multiplayerButtonStack = new Stack ();
-    multiplayerButtonStack.add (new Container<> (multiplayerPlayerButton.getLabel ()).left ().padLeft (60));
+    multiplayerButtonStack.add (new Container <> (multiplayerPlayerButton.getLabel ()).left ().padLeft (60));
     multiplayerButtonStack.add (multiplayerPlayerButton.getImage ());
     multiplayerPlayerButton.clearChildren ();
     multiplayerPlayerButton.setSize (358, 40);
@@ -136,7 +132,7 @@ public final class MainMenuScreen extends InputAdapter implements Screen
       @Override
       public void changed (final ChangeEvent event, final Actor actor)
       {
-        screenController.toScreen (ScreenId.PLAY_CLASSIC);
+        screenChanger.toScreen (ScreenId.MULTIPLAYER_GAME_MODES_MENU);
       }
     });
 
@@ -146,9 +142,9 @@ public final class MainMenuScreen extends InputAdapter implements Screen
     tableL4.row ();
     tableL4.add ();
 
-    final ImageTextButton settingsButton = new ImageTextButton ("Settings", buttonStyle);
+    final ImageTextButton settingsButton = new ImageTextButton ("SETTINGS", buttonStyle);
     final Stack settingsButtonStack = new Stack ();
-    settingsButtonStack.add (new Container<> (settingsButton.getLabel ()).left ().padLeft (60));
+    settingsButtonStack.add (new Container <> (settingsButton.getLabel ()).left ().padLeft (60));
     settingsButtonStack.add (settingsButton.getImage ());
     settingsButton.clearChildren ();
     settingsButton.add (settingsButtonStack).fill ().expand ();
@@ -159,9 +155,9 @@ public final class MainMenuScreen extends InputAdapter implements Screen
     tableL4.row ();
     tableL4.add ();
 
-    final ImageTextButton quitButton = new ImageTextButton ("Quit", buttonStyle);
+    final ImageTextButton quitButton = new ImageTextButton ("QUIT", buttonStyle);
     final Stack quitButtonStack = new Stack ();
-    quitButtonStack.add (new Container<> (quitButton.getLabel ()).left ().padLeft (60));
+    quitButtonStack.add (new Container <> (quitButton.getLabel ()).left ().padLeft (60));
     quitButtonStack.add (quitButton.getImage ());
     quitButton.clearChildren ();
     quitButton.add (quitButtonStack).fill ().expand ();
@@ -240,8 +236,6 @@ public final class MainMenuScreen extends InputAdapter implements Screen
     Gdx.input.setInputProcessor (inputProcessor);
 
     stage.mouseMoved (Gdx.input.getX (), Gdx.input.getY ());
-
-    music.start ();
   }
 
   @Override
@@ -278,8 +272,6 @@ public final class MainMenuScreen extends InputAdapter implements Screen
     stage.unfocusAll ();
 
     Gdx.input.setInputProcessor (null);
-
-    music.stop ();
 
     hideCursor ();
   }
