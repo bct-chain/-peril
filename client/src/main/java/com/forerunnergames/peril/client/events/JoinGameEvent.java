@@ -3,6 +3,7 @@ package com.forerunnergames.peril.client.events;
 import com.forerunnergames.peril.core.shared.net.GameServerConfiguration;
 import com.forerunnergames.peril.core.shared.net.packets.person.PlayerPacket;
 import com.forerunnergames.tools.common.Arguments;
+import com.forerunnergames.tools.common.Strings;
 import com.forerunnergames.tools.net.client.ClientConfiguration;
 import com.forerunnergames.tools.net.events.local.LocalEvent;
 
@@ -46,7 +47,7 @@ public final class JoinGameEvent implements LocalEvent
   @Override
   public String toString ()
   {
-    return String.format ("%1$s: Players: %2$s | Game Server Configuration %3$s | Client Configuration: %4$s",
-                          getClass ().getSimpleName (), players, gameServerConfig, clientConfig);
+    return Strings.format ("{}: Players: {} | Game Server Configuration {} | Client Configuration: {}",
+                           getClass ().getSimpleName (), players, gameServerConfig, clientConfig);
   }
 }
