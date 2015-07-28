@@ -3,13 +3,13 @@ package com.forerunnergames.peril.client.io;
 import com.badlogic.gdx.Gdx;
 
 import com.forerunnergames.peril.client.settings.AssetSettings;
+import com.forerunnergames.peril.core.model.io.StreamParserFactory;
 import com.forerunnergames.tools.common.Arguments;
-import com.forerunnergames.tools.common.Classes;
 import com.forerunnergames.tools.common.io.StreamParser;
 
-public final class LibGdxStreamParserFactory
+public final class LibGdxStreamParserFactory implements StreamParserFactory
 {
-  public static StreamParser create (final String fileName)
+  public StreamParser create (final String fileName)
   {
     Arguments.checkIsNotNull (fileName, "fileName");
 
@@ -18,10 +18,5 @@ public final class LibGdxStreamParserFactory
                     .withComments (StreamParser.CommentType.SLASH_SLASH, StreamParser.CommentStatus.ENABLED)
                     .withCSVSyntax ();
     // @formatter:on
-  }
-
-  private LibGdxStreamParserFactory ()
-  {
-    Classes.instantiationNotAllowed ();
   }
 }
