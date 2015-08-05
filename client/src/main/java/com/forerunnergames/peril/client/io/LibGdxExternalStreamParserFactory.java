@@ -7,7 +7,7 @@ import com.forerunnergames.peril.core.shared.io.StreamParserFactory;
 import com.forerunnergames.tools.common.Arguments;
 import com.forerunnergames.tools.common.io.StreamParser;
 
-public final class LibGdxStreamParserFactory implements StreamParserFactory
+public final class LibGdxExternalStreamParserFactory implements StreamParserFactory
 {
   public StreamParser create (final String fileName)
   {

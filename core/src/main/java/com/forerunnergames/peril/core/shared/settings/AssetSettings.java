@@ -1,4 +1,4 @@
-package com.forerunnergames.peril.core.model.settings;
+package com.forerunnergames.peril.core.shared.settings;
 
 import com.forerunnergames.tools.common.Classes;
 
