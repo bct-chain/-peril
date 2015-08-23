@@ -1,32 +1,40 @@
 package com.forerunnergames.peril.core.shared.net.events.server.notification;
 
 import com.forerunnergames.peril.core.shared.net.events.server.defaults.AbstractArmiesChangedEvent;
+import com.forerunnergames.peril.core.shared.net.events.server.interfaces.PlayerNotificationEvent;
+import com.forerunnergames.peril.core.shared.net.packets.person.PlayerPacket;
 import com.forerunnergames.tools.common.Arguments;
 import com.forerunnergames.tools.common.annotations.AllowNegative;
 import com.forerunnergames.tools.net.annotations.RequiredForNetworkSerialization;
 
-public final class PlayerArmiesChangedEvent extends AbstractArmiesChangedEvent
+public final class PlayerArmiesChangedEvent extends AbstractArmiesChangedEvent implements PlayerNotificationEvent
 {
-  private final String playerName;
+  private final PlayerPacket player;
 
-  public PlayerArmiesChangedEvent (final String playerName, @AllowNegative final int deltaArmyCount)
+  public PlayerArmiesChangedEvent (final PlayerPacket player, @AllowNegative final int deltaArmyCount)
   {
     super (deltaArmyCount);
 
-    Arguments.checkIsNotNull (playerName, "playerName");
+    Arguments.checkIsNotNull (player, "player");
 
-    this.playerName = playerName;
+    this.player = player;
+  }
+
+  @Override
+  public PlayerPacket getPlayer ()
+  {
+    return player;
   }
 
   public String getPlayerName ()
   {
-    return playerName;
+    return player.getName ();
   }
 
   @RequiredForNetworkSerialization
   private PlayerArmiesChangedEvent ()
   {
     super (0);
-    playerName = null;
+    player = null;
   }
 }
