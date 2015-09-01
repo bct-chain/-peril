@@ -4,6 +4,7 @@ import com.beust.jcommander.IParameterValidator;
 import com.beust.jcommander.ParameterException;
 
 import com.forerunnergames.peril.common.settings.GameSettings;
+import com.forerunnergames.tools.common.Strings;
 
 public final class MapNameParameterValidator implements IParameterValidator
 {
@@ -12,7 +13,7 @@ public final class MapNameParameterValidator implements IParameterValidator
   {
     if (!GameSettings.isValidMapName (value))
     {
-      throw new ParameterException ("Invalid value \"" + value + "\" for parameter \"" + name + "\".");
+      throw new ParameterException (Strings.format ("Invalid value \"{}\" for parameter \"{}\".", value, name));
     }
   }
 }
