@@ -20,6 +20,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Stack;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.badlogic.gdx.utils.Align;
+import com.badlogic.gdx.utils.GdxRuntimeException;
 import com.badlogic.gdx.utils.viewport.ScalingViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 
@@ -33,7 +34,10 @@ import com.forerunnergames.peril.client.settings.InputSettings;
 import com.forerunnergames.peril.client.settings.ScreenSettings;
 import com.forerunnergames.peril.client.ui.screens.ScreenChanger;
 import com.forerunnergames.peril.client.ui.screens.ScreenSize;
+import com.forerunnergames.peril.client.ui.widgets.popup.Popup;
+import com.forerunnergames.peril.client.ui.widgets.popup.PopupListenerAdapter;
 import com.forerunnergames.tools.common.Arguments;
+import com.forerunnergames.tools.common.DefaultMessage;
 import com.forerunnergames.tools.common.Event;
 import com.forerunnergames.tools.common.Strings;
 
@@ -64,7 +68,7 @@ public final class SplashScreen extends InputAdapter implements Screen
   private final Stage stage;
   private final InputProcessor inputProcessor;
   private final ProgressBar progressBar;
-  // private final Popup errorPopup;
+  private final Popup errorPopup;
   private final int windowWidth;
   private final int windowHeight;
   private boolean isLoading = false;
@@ -112,11 +116,11 @@ public final class SplashScreen extends InputAdapter implements Screen
     rootStack.add (background);
 
     final Table foregroundTable = new Table ().top ();
-    foregroundTable.add ().height (870);
+    foregroundTable.add ().height (394);
     foregroundTable.row ();
-    foregroundTable.add (widgetFactory.createLabel ("LOADING", Align.center, "loading-text")).size (700, 62);
+    foregroundTable.add (widgetFactory.createLabel ("LOADING", Align.center, "loading-text")).size (560, 62);
     foregroundTable.row ().bottom ();
-    foregroundTable.add (progressBar).size (700, 20).padBottom (128);
+    foregroundTable.add (progressBar).size (560, 20).padBottom (124);
 
     rootStack.add (foregroundTable);
 
@@ -126,14 +130,14 @@ public final class SplashScreen extends InputAdapter implements Screen
 
     stage = new Stage (viewport, batch);
 
-    // errorPopup = widgetFactory.createErrorPopup (stage, new PopupListenerAdapter ()
-    // {
-    // @Override
-    // public void onSubmit ()
-    // {
-    // Gdx.app.exit ();
-    // }
-    // });
+    errorPopup = widgetFactory.createErrorPopup (stage, new PopupListenerAdapter ()
+    {
+      @Override
+      public void onSubmit ()
+      {
+        Gdx.app.exit ();
+      }
+    });
 
     stage.addActor (rootStack);
 
@@ -196,8 +200,7 @@ public final class SplashScreen extends InputAdapter implements Screen
       Gdx.app.exit ();
     }
 
-    // if (!isLoading || errorPopup.isShown ()) return;
-    if (!isLoading) return;
+    if (!isLoading || errorPopup.isShown ()) return;
 
     updateLoadingProgress ();
 
@@ -241,11 +244,20 @@ public final class SplashScreen extends InputAdapter implements Screen
     isUpdatingAssets = false;
     isLoadingUpdatedAssets = false;
 
-    System.setProperty ("org.lwjgl.opengl.Window.undecorated", "false");
+    try
+    {
+      System.setProperty ("org.lwjgl.opengl.Window.undecorated", "false");
+    }
+    catch (final SecurityException e)
+    {
+      log.warn ("Couldn't make window decorated upon leaving splash screen.\nCause:\n{}",
+                Throwables.getStackTraceAsString (e));
+    }
 
-    Gdx.graphics.setDisplayMode (GraphicsSettings.INITIAL_WINDOW_WIDTH, GraphicsSettings.INITIAL_WINDOW_HEIGHT, GraphicsSettings.IS_FULLSCREEN);
+    Gdx.graphics.setDisplayMode (GraphicsSettings.INITIAL_WINDOW_WIDTH, GraphicsSettings.INITIAL_WINDOW_HEIGHT,
+                                 GraphicsSettings.IS_FULLSCREEN);
 
-    for (final AssetDescriptor<?> descriptor : AssetSettings.PRELOADED_ASSET_DESCRIPTORS)
+    for (final AssetDescriptor <?> descriptor : AssetSettings.SPLASH_SCREEN_ASSET_DESCRIPTORS)
     {
       assetManager.unload (descriptor);
     }
@@ -296,7 +308,16 @@ public final class SplashScreen extends InputAdapter implements Screen
 
   private void goToStartScreen ()
   {
-    screenChanger.toScreen (ScreenSettings.START_SCREEN);
+    try
+    {
+      screenChanger.toScreen (ScreenSettings.START_SCREEN);
+    }
+    catch (final GdxRuntimeException e)
+    {
+      handleErrorDuringLoading (Strings
+              .format ("The application encountered a problem.\n\n" + "Problem:\n\n{}\n\nDetails:\n\n{}",
+                       Throwables.getRootCause (e).getMessage (), Throwables.getStackTraceAsString (e)));
+    }
   }
 
   private void startLoading ()
@@ -309,8 +330,8 @@ public final class SplashScreen extends InputAdapter implements Screen
   {
     log.error (message);
 
-    // errorPopup.setMessage (new DefaultMessage (message));
-    // errorPopup.show ();
+    errorPopup.setMessage (new DefaultMessage (message));
+    errorPopup.show ();
 
     shutDownAllLoading ();
   }
@@ -376,7 +397,7 @@ public final class SplashScreen extends InputAdapter implements Screen
 
   private boolean isFinishedLoading ()
   {
-    // if (errorPopup.isShown ()) return false;
+    if (errorPopup.isShown ()) return false;
 
     if (!isLoading)
     {
