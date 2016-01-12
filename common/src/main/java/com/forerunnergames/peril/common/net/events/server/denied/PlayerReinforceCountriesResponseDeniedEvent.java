@@ -19,11 +19,7 @@ public final class PlayerReinforceCountriesResponseDeniedEvent extends AbstractD
     COUNTRY_UNAVAILABLE,
     COUNTRY_DOES_NOT_EXIST,
     INSUFFICIENT_ARMIES_IN_HAND,
-    REINFORCEMENT_NOT_ALLOWED,
-    TRADE_IN_NOT_ALLOWED,
-    CARDS_NOT_IN_HAND,
-    TOO_MANY_CARDS_IN_HAND,
-    INVALID_CARD_SET
+    REINFORCEMENT_NOT_ALLOWED;
   }
 
   private final PlayerPacket player;
