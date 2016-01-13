@@ -27,6 +27,12 @@ public final class PlayerSelectCountryResponseSuccessEvent extends DefaultPlayer
     return player;
   }
 
+  @Override
+  public String getPlayerName ()
+  {
+    return player.getName ();
+  }
+
   public String getPlayerColor ()
   {
     return player.getColor ();
