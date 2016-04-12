@@ -29,4 +29,8 @@ public interface ChatMessage extends Message
   Author getAuthor ();
 
   boolean hasAuthor ();
+
+  String getAuthorName ();
+
+  String compose ();
 }
