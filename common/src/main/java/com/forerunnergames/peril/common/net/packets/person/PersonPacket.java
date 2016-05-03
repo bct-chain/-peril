@@ -27,5 +27,11 @@ public interface PersonPacket extends AssetPacket, Author
 
   void setIdentity (final PersonIdentity identity);
 
-  boolean has (PersonIdentity identity);
+  boolean has (final PersonIdentity identity);
+
+  PersonSentience getSentience ();
+
+  void setSentience (final PersonSentience sentience);
+
+  boolean has (final PersonSentience sentience);
 }

@@ -20,10 +20,10 @@ package com.forerunnergames.peril.client.ui.widgets.statusbox;
 
 import com.forerunnergames.peril.client.messages.StatusMessage;
 import com.forerunnergames.peril.client.ui.widgets.WidgetFactory;
-import com.forerunnergames.peril.client.ui.widgets.messagebox.DefaultMessageBoxRow;
+import com.forerunnergames.peril.client.ui.widgets.messagebox.LabelMessageBoxRow;
 import com.forerunnergames.peril.client.ui.widgets.messagebox.MessageBoxRowStyle;
 
-public final class StatusBoxRow extends DefaultMessageBoxRow <StatusMessage>
+public final class StatusBoxRow extends LabelMessageBoxRow <StatusMessage>
 {
   public StatusBoxRow (final StatusMessage message,
                        final MessageBoxRowStyle rowStyle,
