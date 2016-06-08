@@ -26,4 +26,5 @@ printf "Directory:\n\n"
 printf "  %s\n\n" "`pwd`/$BUILD_ARTIFACTS_COLLECTION_DIR"
 
 rm -rf "$BUILD_ARTIFACTS_COLLECTION_DIR"/* >/dev/null 2>&1
+rm -rf "$BUILD_ARTIFACTS_COLLECTION_DIR"/.* >/dev/null 2>&1
 rmdir -p "$BUILD_ARTIFACTS_COLLECTION_DIR" >/dev/null 2>&1
