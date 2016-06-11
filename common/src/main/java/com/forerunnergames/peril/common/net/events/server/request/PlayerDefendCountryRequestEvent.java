@@ -23,20 +23,52 @@ import com.forerunnergames.peril.common.net.events.server.interfaces.PlayerInput
 import com.forerunnergames.peril.common.net.packets.battle.BattleActorPacket;
 import com.forerunnergames.peril.common.net.packets.person.PlayerPacket;
 import com.forerunnergames.peril.common.net.packets.territory.CountryPacket;
+import com.forerunnergames.tools.common.Arguments;
+import com.forerunnergames.tools.common.Strings;
 import com.forerunnergames.tools.net.annotations.RequiredForNetworkSerialization;
 
-public final class PlayerDefendCountryRequestEvent extends AbstractPlayerDefendCountryEvent implements
-        PlayerInputRequestEvent
+public final class PlayerDefendCountryRequestEvent extends AbstractPlayerDefendCountryEvent
+        implements PlayerInputRequestEvent
 {
+  private final int minValidDieCount;
+  private final int maxValidDieCount;
+
   public PlayerDefendCountryRequestEvent (final PlayerPacket defendingPlayer,
                                           final CountryPacket defendingCountry,
-                                          final BattleActorPacket attackerData)
+                                          final BattleActorPacket attackerData,
+                                          final int minValidDieCount,
+                                          final int maxValidDieCount)
   {
     super (defendingPlayer, defendingCountry, attackerData);
+
+    Arguments.checkIsNotNegative (minValidDieCount, "minValidDieCount");
+    Arguments.checkIsNotNegative (maxValidDieCount, "maxValidDieCount");
+
+    this.minValidDieCount = minValidDieCount;
+    this.maxValidDieCount = maxValidDieCount;
+  }
+
+  public int getMinValidDieCount ()
+  {
+    return minValidDieCount;
+  }
+
+  public int getMaxValidDieCount ()
+  {
+    return maxValidDieCount;
+  }
+
+  @Override
+  public String toString ()
+  {
+    return Strings.format ("{} | MinValidDieCount: {} | MaxValidDieCount {}", super.toString (), minValidDieCount,
+                           maxValidDieCount);
   }
 
   @RequiredForNetworkSerialization
   private PlayerDefendCountryRequestEvent ()
   {
+    minValidDieCount = 0;
+    maxValidDieCount = 0;
   }
 }
