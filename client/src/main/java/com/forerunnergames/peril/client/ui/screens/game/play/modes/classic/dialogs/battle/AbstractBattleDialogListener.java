@@ -18,10 +18,15 @@
 
 package com.forerunnergames.peril.client.ui.screens.game.play.modes.classic.dialogs.battle;
 
+import com.forerunnergames.tools.common.Strings;
+
 public abstract class AbstractBattleDialogListener implements BattleDialogListener
 {
   @Override
   public final void onSubmit ()
   {
+    throw new UnsupportedOperationException (
+            Strings.format ("The behavior of this method is intentionally undefined for {} because it is ambiguous.",
+                            BattleDialog.class.getSimpleName ()));
   }
 }

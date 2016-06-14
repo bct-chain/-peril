@@ -19,24 +19,43 @@
 package com.forerunnergames.peril.client.ui.widgets.dialogs;
 
 import com.badlogic.gdx.Input;
+import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
+import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 
 import com.forerunnergames.peril.client.ui.widgets.WidgetFactory;
+import com.forerunnergames.tools.common.Arguments;
 
 public class OkCancelDialog extends OkDialog
 {
+  private static final String CANCEL_BUTTON_TEXT = "CANCEL";
+  private final CancellableDialogListener listener;
+  private TextButton cancelButton;
+
   public OkCancelDialog (final WidgetFactory widgetFactory,
                          final DialogStyle dialogStyle,
                          final Stage stage,
-                         final DialogListener listener)
+                         final CancellableDialogListener listener)
   {
     super (widgetFactory, dialogStyle, stage, listener);
+
+    Arguments.checkIsNotNull (listener, "listener");
+
+    this.listener = listener;
   }
 
   @Override
   protected void addButtons ()
   {
-    addTextButton ("CANCEL", DialogAction.HIDE);
+    cancelButton = addTextButton (CANCEL_BUTTON_TEXT, DialogAction.HIDE, new ChangeListener ()
+    {
+      @Override
+      public void changed (final ChangeEvent event, final Actor actor)
+      {
+        listener.onCancel ();
+      }
+    });
 
     super.addButtons ();
   }
@@ -46,6 +65,13 @@ public class OkCancelDialog extends OkDialog
   {
     super.addKeys ();
 
-    addKey (Input.Keys.ESCAPE, DialogAction.HIDE);
+    addKey (Input.Keys.ESCAPE, DialogAction.HIDE, new KeyListener ()
+    {
+      @Override
+      public void keyDown ()
+      {
+        cancelButton.toggle ();
+      }
+    });
   }
 }
