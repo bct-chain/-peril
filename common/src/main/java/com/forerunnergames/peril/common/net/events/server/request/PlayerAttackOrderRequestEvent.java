@@ -18,103 +18,15 @@
 
 package com.forerunnergames.peril.common.net.events.server.request;
 
-import com.forerunnergames.peril.common.net.events.server.defaults.AbstractPlayerEvent;
-import com.forerunnergames.peril.common.net.events.server.interfaces.PlayerInputRequestEvent;
 import com.forerunnergames.peril.common.net.packets.battle.PendingBattleActorPacket;
-import com.forerunnergames.peril.common.net.packets.person.PlayerPacket;
-import com.forerunnergames.peril.common.net.packets.territory.CountryPacket;
-import com.forerunnergames.tools.common.Arguments;
-import com.forerunnergames.tools.common.Strings;
-import com.forerunnergames.tools.net.annotations.RequiredForNetworkSerialization;
 
-public final class PlayerAttackOrderRequestEvent extends AbstractPlayerEvent implements PlayerInputRequestEvent
+public final class PlayerAttackOrderRequestEvent extends AbstractBattleRequestEvent
 {
-  private final PendingBattleActorPacket attacker;
-  private final PendingBattleActorPacket defender;
-  private final int minValidDieCount;
-  private final int maxValidDieCount;
-
   public PlayerAttackOrderRequestEvent (final PendingBattleActorPacket attacker,
                                         final PendingBattleActorPacket defender,
                                         final int minValidDieCount,
                                         final int maxValidDieCount)
   {
-    super (attacker.getPlayer ());
-
-    Arguments.checkIsNotNull (attacker, "attacker");
-    Arguments.checkIsNotNull (defender, "defender");
-    Arguments.checkIsNotNegative (minValidDieCount, "minValidDieCount");
-    Arguments.checkIsNotNegative (maxValidDieCount, "maxValidDieCount");
-
-    this.attacker = attacker;
-    this.defender = defender;
-    this.minValidDieCount = minValidDieCount;
-    this.maxValidDieCount = maxValidDieCount;
-  }
-
-  public String getAttackingPlayerName ()
-  {
-    return attacker.getPlayerName ();
-  }
-
-  public String getDefendingPlayerName ()
-  {
-    return defender.getPlayerName ();
-  }
-
-  public PlayerPacket getAttackingPlayer ()
-  {
-    return attacker.getPlayer ();
-  }
-
-  public PlayerPacket getDefendingPlayer ()
-  {
-    return defender.getPlayer ();
-  }
-
-  public CountryPacket getAttackingCountry ()
-  {
-    return attacker.getCountry ();
-  }
-
-  public CountryPacket getDefendingCountry ()
-  {
-    return defender.getCountry ();
-  }
-
-  public int getAttackingCountryArmyCount ()
-  {
-    return attacker.getCountryArmyCount ();
-  }
-
-  public int getDefendingCountryArmyCount ()
-  {
-    return defender.getCountryArmyCount ();
-  }
-
-  public int getMinValidDieCount ()
-  {
-    return minValidDieCount;
-  }
-
-  public int getMaxValidDieCount ()
-  {
-    return maxValidDieCount;
-  }
-
-  @Override
-  public String toString ()
-  {
-    return Strings.format ("{} | Attacker: [{}] | Defender: [{}] | MinValidDieCount: [{}] | MaxValidDieCount: [{}]",
-                           super.toString (), attacker, defender, minValidDieCount, maxValidDieCount);
-  }
-
-  @RequiredForNetworkSerialization
-  private PlayerAttackOrderRequestEvent ()
-  {
-    attacker = null;
-    defender = null;
-    minValidDieCount = -1;
-    maxValidDieCount = -1;
+    super (attacker, defender, minValidDieCount, maxValidDieCount);
   }
 }

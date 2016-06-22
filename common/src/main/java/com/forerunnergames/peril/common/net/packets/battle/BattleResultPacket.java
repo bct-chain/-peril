@@ -25,9 +25,9 @@ import com.google.common.collect.ImmutableList;
 
 public interface BattleResultPacket
 {
-  BattleActorPacket getAttacker ();
+  FinalBattleActorPacket getAttacker ();
 
-  BattleActorPacket getDefender ();
+  FinalBattleActorPacket getDefender ();
 
   /**
    * @return the PlayerPacket representing the defending country owner, after the battle has completed; Note: the player
