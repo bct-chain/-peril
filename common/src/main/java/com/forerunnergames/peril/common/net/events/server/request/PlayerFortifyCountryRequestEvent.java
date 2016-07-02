@@ -18,14 +18,16 @@
 
 package com.forerunnergames.peril.common.net.events.server.request;
 
-import com.forerunnergames.peril.common.net.events.server.defaults.AbstractPlayerSelectCountriesRequestEvent;
+import com.forerunnergames.peril.common.net.events.server.defaults.AbstractPlayerSelectCountryVectorEvent;
+import com.forerunnergames.peril.common.net.events.server.interfaces.PlayerInputRequestEvent;
 import com.forerunnergames.peril.common.net.packets.person.PlayerPacket;
 import com.forerunnergames.peril.common.net.packets.territory.CountryPacket;
 import com.forerunnergames.tools.net.annotations.RequiredForNetworkSerialization;
 
 import com.google.common.collect.ImmutableMultimap;
 
-public final class PlayerFortifyCountryRequestEvent extends AbstractPlayerSelectCountriesRequestEvent
+public final class PlayerFortifyCountryRequestEvent extends AbstractPlayerSelectCountryVectorEvent
+        implements PlayerInputRequestEvent
 {
   public PlayerFortifyCountryRequestEvent (final PlayerPacket player,
                                            final ImmutableMultimap <CountryPacket, CountryPacket> fortifyVectors)
