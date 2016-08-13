@@ -18,12 +18,14 @@
 
 package com.forerunnergames.peril.client.ui.screens.game.play.modes.classic.dice;
 
+import com.forerunnergames.peril.common.game.DieRange;
+
 import com.google.common.collect.ImmutableSet;
 
 public final class AttackerDice extends AbstractDice
 {
-  public AttackerDice (final ImmutableSet <Die> dice, final int absoluteMinDieCount, final int absoluteMaxDieCount)
+  public AttackerDice (final ImmutableSet <Die> dice, final DieRange absoluteDieRange)
   {
-    super (dice, absoluteMinDieCount, absoluteMaxDieCount);
+    super (dice, absoluteDieRange);
   }
 }
