@@ -26,4 +26,8 @@ public interface BattleResultDialog extends Dialog
   void show (final BattleResultPacket result);
 
   boolean battleOutcomeIs (final BattleOutcome outcome);
+
+  String getAttackingCountryName ();
+
+  String getDefendingCountryName ();
 }
