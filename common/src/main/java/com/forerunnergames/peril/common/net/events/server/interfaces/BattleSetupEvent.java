@@ -17,38 +17,6 @@
 
 package com.forerunnergames.peril.common.net.events.server.interfaces;
 
-import com.forerunnergames.peril.common.game.DieRange;
-import com.forerunnergames.peril.common.net.packets.battle.PendingBattleActorPacket;
-import com.forerunnergames.peril.common.net.packets.person.PlayerPacket;
-import com.forerunnergames.peril.common.net.packets.territory.CountryPacket;
-
-public interface BattleSetupEvent extends PlayerEvent
+public interface BattleSetupEvent extends BattleEvent
 {
-  PendingBattleActorPacket getAttacker ();
-
-  PendingBattleActorPacket getDefender ();
-
-  PlayerPacket getAttackingPlayer ();
-
-  PlayerPacket getDefendingPlayer ();
-
-  String getAttackingPlayerName ();
-
-  String getDefendingPlayerName ();
-
-  CountryPacket getAttackingCountry ();
-
-  CountryPacket getDefendingCountry ();
-
-  String getAttackingCountryName ();
-
-  String getDefendingCountryName ();
-
-  int getAttackingCountryArmyCount ();
-
-  int getDefendingCountryArmyCount ();
-
-  DieRange getAttackerDieRange ();
-
-  DieRange getDefenderDieRange ();
 }
