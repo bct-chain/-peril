@@ -35,11 +35,6 @@ final class NullBattlePhaseHandler extends NullGamePhaseHandler implements Battl
   }
 
   @Override
-  public void onRetreat ()
-  {
-  }
-
-  @Override
   public void onEndBattlePhase ()
   {
   }
