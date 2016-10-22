@@ -18,10 +18,22 @@
 
 package com.forerunnergames.peril.client.ui.screens.game.play.modes.classic.dialogs.battle;
 
+import com.forerunnergames.peril.client.input.MouseInput;
+import com.forerunnergames.peril.client.ui.screens.game.play.modes.classic.dialogs.DefaultPlayScreenDialogListener;
+import com.forerunnergames.peril.client.ui.screens.game.play.modes.classic.playmap.actors.PlayMap;
+import com.forerunnergames.peril.client.ui.widgets.dialogs.CompositeDialog;
 import com.forerunnergames.tools.common.Strings;
 
-public abstract class AbstractBattleDialogListener implements BattleDialogListener
+public abstract class AbstractBattleDialogListener extends DefaultPlayScreenDialogListener implements
+        BattleDialogListener
 {
+  public AbstractBattleDialogListener (final CompositeDialog allDialogs,
+                                       final PlayMap playMap,
+                                       final MouseInput mouseInput)
+  {
+    super (allDialogs, mouseInput, playMap);
+  }
+
   @Override
   public final void onSubmit ()
   {

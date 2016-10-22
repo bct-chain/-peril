@@ -18,10 +18,10 @@
 
 package com.forerunnergames.peril.client.ui.screens.game.play.modes.classic.dialogs.battle;
 
-import com.forerunnergames.peril.client.ui.widgets.dialogs.DialogListener;
+import com.forerunnergames.peril.client.ui.screens.game.play.modes.classic.dialogs.PlayScreenDialogListener;
 import com.forerunnergames.peril.common.net.packets.battle.BattleResultPacket;
 
-public interface BattleDialogListener extends DialogListener
+public interface BattleDialogListener extends PlayScreenDialogListener
 {
   void onBattle ();
 
