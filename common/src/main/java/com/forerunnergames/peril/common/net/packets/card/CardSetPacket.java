@@ -24,5 +24,7 @@ public interface CardSetPacket
 {
   ImmutableSet <CardPacket> getCards ();
 
+  int getCardCount ();
+
   boolean matches (final CardSetPacket cardSet);
 }
