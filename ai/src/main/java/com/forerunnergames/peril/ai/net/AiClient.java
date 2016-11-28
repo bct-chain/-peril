@@ -18,18 +18,30 @@
 package com.forerunnergames.peril.ai.net;
 
 import com.forerunnergames.tools.net.NullRemote;
+import com.forerunnergames.tools.net.client.configuration.ClientConfiguration;
+import com.forerunnergames.tools.net.server.remote.RemoteClient;
 
 /**
- * Fake {@link com.forerunnergames.tools.net.Remote} that uses the specified player name for a fake address.
+ * Fake {@link RemoteClient} that uses the specified player name for a fake address.
  *
  * Although {@link #hasAddress()} & {@link #hasAddressAndPort()} will return false, {@link #getAddress()} will return
  * the fake address, i.e., the specified player name.
  */
-public final class AiClient extends NullRemote
+public final class AiClient extends NullRemote implements RemoteClient
 {
+  private final ClientConfiguration config;
+
   public AiClient (final String playerName)
   {
     super (playerName);
+
+    config = new AiClientConfiguration (getAddress (), getPort ());
+  }
+
+  @Override
+  public ClientConfiguration getConfiguration ()
+  {
+    return config;
   }
 
   public String getPlayerName ()
