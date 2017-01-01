@@ -25,7 +25,7 @@ if [[ $TRAVIS = true && $TRAVIS_REPO_SLUG = "$PROJECT_REPO_OWNER/$ROOT_PROJECT" 
 then
   ./scripts/collect-build-artifacts.sh &&
 
-  if [[ $TRAVIS_PULL_REQUEST == false ]]
+  if [[ $TRAVIS_PULL_REQUEST = false ]]
   then
     ./scripts/upload-build-artifacts.sh "$TRAVIS_BRANCH" "$TRAVIS_BUILD_NUMBER"
   else
@@ -37,8 +37,8 @@ else
   printf "\n"
   printf "Skipping build artifact uploading. Environment does not match requirements.\n\n"
   printf "Relevant environment variables:\n\n"
-  printf "  \$TRAVIS = $TRAVIS (expects: true)\n"
-  printf "  \$TRAVIS_REPO_SLUG = $TRAVIS_REPO_SLUG (expects: $PROJECT_REPO_OWNER/$ROOT_PROJECT)\n"
+  printf "  \$TRAVIS = $TRAVIS (expects: [true])\n"
+  printf "  \$TRAVIS_REPO_SLUG = $TRAVIS_REPO_SLUG (expects: [$PROJECT_REPO_OWNER/$ROOT_PROJECT])\n"
   printf "\n"
   printf "See https://docs.travis-ci.com/user/environment-variables/#Default-Environment-Variables for more information.\n\n"
 fi
